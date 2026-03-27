@@ -54,11 +54,11 @@ public class ApiTest {
 
     @Test
     public void testSaveArticle() {
-        // --- 警告：硬编码的 Cookie ---
-        // 这个 Cookie 是从你的 curl 命令中复制的，它会过期！
-        // 在实际应用中，你需要通过登录流程动态获取有效的 Cookie。
-//        String testCookie = "dc_sid=21f5bb4de98e88049f5292ae3593f70b; fid=20_48032897523-1743237693494-081936; uuid_tt_dd=11_22498201076-1743237693495-184730; dc_session_id=11_1743237693495.122370; c_first_ref=default; c_first_page=https%3A//editor.csdn.net/md/%3Fnot_checkout%3D1%26spm%3D1000.2115.3001.5352; c_dsid=11_1743237693496.168400; c_segment=10; c_page_id=default; loginbox_strategy=%7B%22taskId%22%3A349%7D; SESSION=c25265f3-b98f-477c-9bb2-fba89ede5d12; Hm_lvt_6bcd52f51e9b3dce32bec4a3997715ac=1743237695; HMACCOUNT=BF81B60489032C87; creative_btn_mp=1; hide_login=1; UserName=weixin_46755643; UserInfo=023fca3559d24cbabca34a712d75f1d0; UserToken=023fca3559d24cbabca34a712d75f1d0; UserNick=%E5%B0%8F%E5%82%85%E5%93%A5%E7%9A%84%E7%A0%81%E4%BB%94; AU=1C3; UN=weixin_46755643; BT=1743237720298; p_uid=U010000; creativeSetApiNew=%7B%22toolbarImg%22%3A%22https%3A//img-home.csdnimg.cn/images/20231011044944.png%22%2C%22publishSuccessImg%22%3A%22https%3A//img-home.csdnimg.cn/images/20240229024608.png%22%2C%22articleNum%22%3A0%2C%22type%22%3A0%2C%22oldUser%22%3Afalse%2C%22useSeven%22%3Atrue%2C%22oldFullVersion%22%3Afalse%2C%22userName%22%3A%22weixin_46755643%22%7D; csdn_newcert_weixin_46755643=1; c_pref=https%3A//editor.csdn.net/; c_ref=https%3A//mp.csdn.net/mp_blog/creation/success/146694967; log_Id_pv=8; Hm_lpvt_6bcd52f51e9b3dce32bec4a3997715ac=1743237915; dc_tos=stvmzg; log_Id_view=199; log_Id_click=12";
-        String testCookie ="uuid_tt_dd=10_19292669000-1739979090981-643160; fid=20_35332296314-1739979091585-097230; c_adb=1; UserName=chenzihong_gcx; UserInfo=15f3d3f1df134ea187b077ed819dcde3; UserToken=15f3d3f1df134ea187b077ed819dcde3; UserNick=chenzihong_gcx; AU=F64; UN=chenzihong_gcx; BT=1739979526792; p_uid=U010000; csdn_newcert_chenzihong_gcx=1; c_ab_test=1; _clck=1jsgvwi%7C2%7Cfuu%7C0%7C1876; _gid=GA1.2.74378189.1743911907; _ga=GA1.2.1962942711.1739979094; _ga_7W1N0GEY1P=GS1.1.1743911906.38.1.1743912580.60.0.0; c_segment=8; dc_sid=2e02bb6918015aafd4c276c7c959dc2f; Hm_lvt_6bcd52f51e9b3dce32bec4a3997715ac=1743383966,1743911904,1743912391,1743947558; HMACCOUNT=54BF7B5294ECCFAD; dc_session_id=10_1743960212460.572079; c-sidebar-collapse=0; c_page_id=default; _clsk=1e0e56a%7C1743960223894%7C1%7C0%7Ci.clarity.ms%2Fcollect; c_first_ref=articles.zsxq.com; c_first_page=https%3A//editor.csdn.net/md/; c_dsid=11_1743960344546.678797; c_pref=https%3A//editor.csdn.net/; c_ref=https%3A//mp.csdn.net/mp_blog/creation/success/147033317; log_Id_pv=13; Hm_lpvt_6bcd52f51e9b3dce32bec4a3997715ac=1743960533; dc_tos=sub4kz; log_Id_view=414; log_Id_click=25";
+        // Cookie 从环境变量或配置文件获取，不要硬编码
+        // 实际使用时设置环境变量 CSDN_COOKIE
+        String testCookie = System.getenv("CSDN_COOKIE") != null
+                ? System.getenv("CSDN_COOKIE")
+                : "YOUR_CSDN_COOKIE_HERE";
 
         // 构建请求体 - 使用 Builder 模式
         SaveArticleRequestDTO requestDTO = SaveArticleRequestDTO.builder()

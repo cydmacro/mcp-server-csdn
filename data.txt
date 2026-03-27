@@ -1,23 +1,14 @@
+# CSDN API 请求示例（已脱敏）
+# 实际使用时需要替换为有效的 Cookie 和签名信息
+
 curl 'https://bizapi.csdn.net/blog-console-api/v3/mdeditor/saveArticle' \
   -H 'accept: */*' \
-  -H 'accept-language: zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7,zh-TW;q=0.6' \
   -H 'content-type: application/json' \
-  -b 'uuid_tt_dd=10_19292669000-1739979090981-643160; fid=20_35332296314-1739979091585-097230; c_adb=1; UserName=chenzihong_gcx; UserInfo=15f3d3f1df134ea187b077ed819dcde3; UserToken=15f3d3f1df134ea187b077ed819dcde3; UserNick=chenzihong_gcx; AU=F64; UN=chenzihong_gcx; BT=1739979526792; p_uid=U010000; csdn_newcert_chenzihong_gcx=1; c_ab_test=1; _clck=1jsgvwi%7C2%7Cfuu%7C0%7C1876; _gid=GA1.2.74378189.1743911907; _ga=GA1.2.1962942711.1739979094; _ga_7W1N0GEY1P=GS1.1.1743911906.38.1.1743912580.60.0.0; c_segment=8; dc_sid=2e02bb6918015aafd4c276c7c959dc2f; Hm_lvt_6bcd52f51e9b3dce32bec4a3997715ac=1743383966,1743911904,1743912391,1743947558; HMACCOUNT=54BF7B5294ECCFAD; dc_session_id=10_1743960212460.572079; c-sidebar-collapse=0; c_page_id=default; _clsk=1e0e56a%7C1743960223894%7C1%7C0%7Ci.clarity.ms%2Fcollect; c_first_ref=articles.zsxq.com; c_first_page=https%3A//editor.csdn.net/md/; c_dsid=11_1743960344546.678797; c_pref=https%3A//editor.csdn.net/; c_ref=https%3A//mp.csdn.net/mp_blog/creation/success/147033317; log_Id_pv=13; Hm_lpvt_6bcd52f51e9b3dce32bec4a3997715ac=1743960533; dc_tos=sub4kz; log_Id_view=414; log_Id_click=25' \
+  -b 'YOUR_CSDN_COOKIE_HERE' \
   -H 'origin: https://editor.csdn.net' \
-  -H 'priority: u=1, i' \
   -H 'referer: https://editor.csdn.net/' \
-  -H 'sec-ch-ua: "Chromium";v="134", "Not:A-Brand";v="24", "Google Chrome";v="134"' \
-  -H 'sec-ch-ua-mobile: ?0' \
-  -H 'sec-ch-ua-platform: "macOS"' \
-  -H 'sec-fetch-dest: empty' \
-  -H 'sec-fetch-mode: cors' \
-  -H 'sec-fetch-site: same-site' \
-  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36' \
-  -H 'x-ca-key: 203803574' \
-  -H 'x-ca-nonce: 80b0e6ac-d0c7-4370-bbe6-850f04dcd189' \
-  -H 'x-ca-signature: S4j6yTrX+nGgJUBNP9Rq8umcHoa3E2zS3gSV4a8UzFI=' \
+  -H 'x-ca-key: YOUR_CA_KEY' \
+  -H 'x-ca-nonce: YOUR_CA_NONCE' \
+  -H 'x-ca-signature: YOUR_CA_SIGNATURE' \
   -H 'x-ca-signature-headers: x-ca-key,x-ca-nonce' \
-  --data-raw '{"id":"147033317","title":"测试文章 001","markdowncontent":"测试内容\n","content":"<p>测试内容</p>\n\n","readType":"public","level":"0","tags":"java","status":0,"categories":"","type":"original","original_link":"","authorized_status":false,"Description":"测试内容。","resource_url":"","not_auto_saved":"1","source":"pc_mdeditor","cover_images":[],"cover_type":1,"is_new":1,"vote_id":0,"resource_id":"","pubStatus":"publish","sync_git_code":0}'
-
-
-
+  --data-raw '{"title":"测试文章","markdowncontent":"测试内容","content":"<p>测试内容</p>","readType":"public","type":"original","pubStatus":"publish"}'

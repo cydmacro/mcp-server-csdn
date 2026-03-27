@@ -50,9 +50,11 @@ public interface ICSDNService {
             // 直接硬编码 curl 中的值可能很快失效或仅对特定用户/会话有效。
             // 在生产环境中，需要根据 CSDN 的 API 要求动态生成这些值。
             // 此处为了演示，暂时使用 curl 中提供的值。
-            "x-ca-key: 203803574",
-            "x-ca-nonce: 138d7d05-2600-482d-83a6-62e6c02bdc17", // 静态 Nonce，非常不推荐
-            "x-ca-signature: I1z2XgTgYqo839qPZYINgKRHWp3v7XlHO8QbmLDKMDA=", // 基于以上静态 Nonce 的静态签名
+            // x-ca-key, x-ca-nonce, x-ca-signature 需要动态生成
+            // 参考 CSDN API 网关签名机制，请勿硬编码
+            "x-ca-key: YOUR_CA_KEY",
+            "x-ca-nonce: DYNAMIC_NONCE",
+            "x-ca-signature: DYNAMIC_SIGNATURE",
             "x-ca-signature-headers: x-ca-key,x-ca-nonce"
     })
     Call<SaveArticleResponseDTO> saveArticle(
